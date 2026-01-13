@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PRACTOR – Teacher Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: #0a2540;
+      color: #0a2540;
+    }
+
+    header {
+      background: #0a2540;
+      color: white;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #0a2540;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 14px;
+      border-radius: 10px;
+      border: none;
+      background: #008080;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #linkBox {
+      margin-top: 12px;
+      font-size: 14px;
+      word-break: break-all;
+      background: #f2f6f9;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .request-item {
+      background: #f2f6f9;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .request-item button {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
+    .approve {
+      background: #008080;
+    }
+
+    .reject {
+      background: #ff5b5b;
+    }
+  </style>
+</head>
+<body>
+
+<header>PRACTOR – Teacher Dashboard</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Create New Exam</h2>
+    <input id="title" placeholder="Exam Title">
+    <input id="duration" type="number" placeholder="Duration (in minutes)">
+    <input id="formLink" placeholder="Google Form Link">
+    <button onclick="createExam()">Create Exam Link</button>
+    <div id="linkBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>Resume Requests</h2>
+    <div id="requests"></div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  setInterval(loadRequests, 3000);
+</script>
+</body>
+</html>
